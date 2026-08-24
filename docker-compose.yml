@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: supersign-desafio-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: supersign
+      POSTGRES_PASSWORD: supersign
+      POSTGRES_DB: supersign_desafio
+    ports:
+      - "5434:5432"
+    volumes:
+      - supersign_desafio_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supersign -d supersign_desafio"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  supersign_desafio_data:
