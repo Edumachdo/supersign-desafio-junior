@@ -11,6 +11,7 @@ enum DocumentStatus {
   DRAFT
   PENDING
   COMPLETED
+  CANCELED
 }
 
 enum SignerStatus {
@@ -24,6 +25,7 @@ model Document {
   status    DocumentStatus @default(DRAFT)
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
+  canceledAt DateTime?
   signers   Signer[]
 }
 

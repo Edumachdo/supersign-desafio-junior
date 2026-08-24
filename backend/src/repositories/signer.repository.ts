@@ -1,5 +1,5 @@
-import { PrismaClient, SignerStatus } from '@prisma/client';
-import { prisma } from '../lib/prisma.js';
+import { PrismaClient, SignerStatus } from "@prisma/client";
+import { prisma } from "../lib/prisma.js";
 
 export class SignerRepository {
   constructor(private readonly db: PrismaClient = prisma) {}
@@ -24,7 +24,14 @@ export class SignerRepository {
         documentId,
         status: SignerStatus.PENDING,
       },
-      orderBy: { createdAt: 'asc' },
+      orderBy: { createdAt: "asc" },
+    });
+  }
+
+  findAllByDocumentId(documentId: string) {
+    return this.db.signer.findMany({
+      where: { documentId },
+      orderBy: { createdAt: "asc" },
     });
   }
 }
